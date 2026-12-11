@@ -1,3 +1,2 @@
-import Link from 'next/link';
-export const metadata={title:'Membership'};
-export default function Page(){return <section className="section"><div className="sectionhead"><h1>Membership options</h1><p>Start with a free account. Paid subscriptions are not available yet.</p></div><div className="plans"><article><h2>Free</h2><strong className="price">$0</strong><p>Account registration and member dashboard.</p><Link className="button" href="/register">Join free</Link></article><article className="premium"><h2>Premium</h2><strong className="price">Coming soon</strong><p>Advanced discovery and additional features are planned. Pricing will be announced before launch.</p></article></div></section>}
+import {redirect} from 'next/navigation';
+export default function Page(){redirect('/pricing')}

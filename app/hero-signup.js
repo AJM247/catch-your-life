@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {useRouter} from 'next/navigation';
+export default function HeroSignup(){const router=useRouter();const [email,setEmail]=useState('');return <form className="homehero-signup" action="/register" onSubmit={e=>{e.preventDefault();try{sessionStorage.setItem('cyl-signup-email',email)}catch{}router.push('/register')}}><label className="homehero-email"><span aria-hidden="true">✉</span><input type="email" aria-label="Email address" placeholder="Enter your email" autoComplete="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label><button type="submit">Get Started</button></form>}
+export function SignupEmail(){const [email,setEmail]=useState('');useEffect(()=>{try{const value=sessionStorage.getItem('cyl-signup-email');if(value)setEmail(value);sessionStorage.removeItem('cyl-signup-email')}catch{}},[]);return <input name="email" type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/>}

@@ -1,0 +1,2 @@
+# Stage 12.4 — Homepage hero
+Based on Stage 12.3. No SQL or environment changes. Replace source and redeploy. Hero uses a crop of the supplied reference image as a temporary visual; confirm rights or replace public/home-couple.webp before commercial launch. Email is passed via sessionStorage, not a URL, and registration still requires all existing checks. Test guest and authenticated hero, email prefill, mobile layout, registration and maintenance mode. No live build or browser test performed.

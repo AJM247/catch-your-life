@@ -1,0 +1,4 @@
+'use client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+export default function Sidebar({groups,role,version}){const path=usePathname();return <aside className="admin-shell-sidebar"><Link className="admin-brand" href="/admin"><img src="/heart.svg" width="36" height="36" alt=""/><span>Catch Your Life<small>Version {version}</small></span></Link><div className="admin-role">{role==='super'?'Super Administrator':role==='support'?'Support Administrator':'Moderator'}</div><nav aria-label="Administration navigation">{groups.map(([name,icon,links])=><details key={name} open={name==='Overview'||links.some(([,url])=>url.split('?')[0]===path)}><summary><span aria-hidden="true">{icon}</span>{name}</summary>{links.map(([label,url])=><Link key={url} href={url} className={path===url?'admin-active':''} aria-current={path===url?'page':undefined}>{label}</Link>)}</details>)}</nav><Link className="admin-return" href="/">← View website</Link></aside>}

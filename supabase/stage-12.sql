@@ -1,0 +1,26 @@
+begin;
+create table public.stage12_settings(id integer primary key check(id=1),maintenance boolean not null default false,registration boolean not null default true);
+insert into public.stage12_settings(id) values(1);
+create table public.stage12_limits(scope text not null,subject text not null,bucket timestamptz not null,hits integer not null,primary key(scope,subject,bucket));
+alter table public.stage12_settings enable row level security;
+alter table public.stage12_limits enable row level security;
+revoke all on public.stage12_settings,public.stage12_limits from anon,authenticated;
+create function public.stage12_flags() returns jsonb language sql stable security definer set search_path='' as $$ select to_jsonb(s) from public.stage12_settings s where id=1 $$;
+create function public.stage12_config(m boolean,r boolean) returns void language plpgsql security definer set search_path='' as $$ begin perform public.stage8_require(array['super']); update public.stage12_settings set maintenance=m,registration=r where id=1; insert into public.stage8_audit(actor,action,target) values(auth.uid(),'system settings','stage12'); end $$;
+create function public.stage12_limit(s text,k text) returns boolean language plpgsql security definer set search_path='' as $$ declare n integer; cap integer; begin if auth.role() is distinct from 'service_role' then raise exception 'Denied'; end if; cap:=case s when 'login' then 20 when 'register' then 5 when 'forgot' then 5 when 'google' then 20 else 0 end; if cap=0 or k !~ '^[a-f0-9]{64}$' then return false; end if; insert into public.stage12_limits values(s,k,date_trunc('hour',now()),1) on conflict(scope,subject,bucket) do update set hits=stage12_limits.hits+1 returning hits into n; return n<=cap; end $$;
+create function public.stage12_health() returns jsonb language plpgsql stable security definer set search_path='' as $$ begin perform public.stage8_require(array['super']); return jsonb_build_object('database_time',now(),'public_tables_without_rls',(select coalesce(jsonb_agg(relname),'[]'::jsonb) from pg_class where relnamespace='public'::regnamespace and relkind in ('r','p') and not relrowsecurity),'private_buckets_public',(select coalesce(jsonb_agg(id),'[]'::jsonb) from storage.buckets where id in ('member-photos','chat-photos','verification-evidence') and public),'rate_limit_rows',(select count(*) from public.stage12_limits)); end $$;
+create function public.stage12_cleanup() returns void language plpgsql security definer set search_path='' as $$ begin perform public.stage8_require(array['super']); delete from public.stage12_limits where bucket<now()-interval '48 hours'; insert into public.stage8_audit(actor,action,target) values(auth.uid(),'rate limit cleanup','stage12'); end $$;
+create function public.stage12_export() returns jsonb language sql stable security definer set search_path='' as $$ select jsonb_build_object('profile',(select to_jsonb(p) from public.profiles p where id=auth.uid()),'membership',(select to_jsonb(m) from public.memberships m where user_id=auth.uid()),'orders',(select coalesce(jsonb_agg(to_jsonb(o)),'[]'::jsonb) from public.stage9_orders o where user_id=auth.uid()),'sent_messages',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'body',body,'created_at',created_at)),'[]'::jsonb) from public.stage7_messages where sender=auth.uid()),'verification',(select coalesce(jsonb_agg(to_jsonb(r)),'[]'::jsonb) from public.stage10_requests r where user_id=auth.uid())) where auth.uid() is not null $$;
+revoke all on function public.stage12_flags(),public.stage12_config(boolean,boolean),public.stage12_limit(text,text),public.stage12_health(),public.stage12_cleanup(),public.stage12_export() from public,anon,authenticated;
+grant execute on function public.stage12_flags() to anon,authenticated;
+grant execute on function public.stage12_config(boolean,boolean),public.stage12_health(),public.stage12_cleanup(),public.stage12_export() to authenticated;
+grant execute on function public.stage12_limit(text,text) to service_role;
+create index if not exists stage12_orders_user on public.stage9_orders(user_id,created_at desc);
+create index if not exists stage12_audit_time on public.stage8_audit(created_at desc);
+create index if not exists stage12_blocks_reverse on public.blocks(blocked,blocker);
+create index if not exists stage12_verification_user on public.stage10_requests(user_id,created_at desc);
+create index if not exists stage12_message_rate on public.stage7_messages(sender,created_at desc);
+create index if not exists stage12_limit_age on public.stage12_limits(bucket);
+-- Preserve the existing administrator fallback, but deny restricted administrators.
+create or replace function public.stage8_role() returns text language sql stable security definer set search_path='' as $$ select case when public.stage8_active(auth.uid()) then coalesce((select role from public.stage8_roles where user_id=auth.uid()),(select 'super' from public.admins where user_id=auth.uid())) end $$;
+commit;

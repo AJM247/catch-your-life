@@ -1,0 +1,2 @@
+import {supabase} from '../../../../lib/supabase';
+export async function GET(){const s=await supabase();const {data:{user}}=await s.auth.getUser();if(!user)return new Response('Unauthorized',{status:401});const {data,error}=await s.rpc('stage12_export');if(error||!data)return new Response('Export unavailable',{status:503});return new Response(JSON.stringify({...data,email:user.email},null,2),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="catch-your-life-data.json"','Cache-Control':'private, no-store'}});}

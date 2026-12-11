@@ -1,0 +1,2 @@
+import {login} from '../actions';
+export default async function Page({searchParams}){const q=await searchParams;return <section className="panel"><h1>Welcome back</h1>{q.error&&<p role="alert">{q.error}</p>}{q.notice&&<p>{q.notice}</p>}<form action={login}><label>Email<input name="email" type="email" required/></label><label>Password<input name="password" type="password" required/></label><button>Log in</button></form></section>}

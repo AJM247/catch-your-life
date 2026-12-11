@@ -1,0 +1,2 @@
+import {supabase} from '../../../lib/supabase';import {NextResponse} from 'next/server';
+export async function GET(request){const u=new URL(request.url);const token_hash=u.searchParams.get('token_hash');if(token_hash){const s=await supabase();const {error}=await s.auth.verifyOtp({token_hash,type:'email'});if(!error)return NextResponse.redirect(new URL('/dashboard',u.origin))}return NextResponse.redirect(new URL('/login?error=Confirmation+failed',u.origin))}

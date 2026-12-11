@@ -1,0 +1,2 @@
+import {supabase} from '../../lib/supabase';import {redirect} from 'next/navigation';
+export default async function Page(){const s=await supabase();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/login');const {data}=await s.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();if(!data)return <section className="panel"><h1>Access denied</h1></section>;return <section className="panel"><h1>Administration</h1><p>Admin access confirmed. Moderation and management tools are planned for later stages.</p></section>}

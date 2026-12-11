@@ -1,0 +1,3 @@
+'use client';
+import {manage} from './actions';
+export default function Review({order}){return <form className="pay21review" action={manage} onSubmit={e=>{const op=e.nativeEvent.submitter?.value;if(!window.confirm(op==='approve'?'Confirm that you independently verified this bank transfer and amount. Approve payment?':'Reject this pending payment?'))e.preventDefault();}}><input type="hidden" name="id" value={order.id}/><input type="hidden" name="cents" value={order.cents}/><button name="op" value="approve">Approve verified transfer</button><button className="v15reject" name="op" value="reject">Reject</button></form>}

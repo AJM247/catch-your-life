@@ -101,3 +101,9 @@
 @media(max-width:760px){.h1210-faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}.h1210-faq-photo{max-width:280px}}
 
 .home126 .h1210-faq-photo{background:transparent;border-radius:0;overflow:visible;}
+
+/* v1.2.12: portrait sits flush with the connection section. */
+.home126 .h1212-connection .h126-section{padding-bottom:0}
+.home126 .h1212-connection .h127-portrait{align-self:end;border-radius:0}
+.home126 .h1212-connection .h126-split>div{padding-bottom:48px}
+@media(max-width:760px){.home126 .h1212-connection .h126-split>div{grid-row:1;padding-bottom:0}.home126 .h1212-connection .h127-portrait{grid-row:2}}

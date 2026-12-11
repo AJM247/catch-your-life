@@ -1,0 +1,3 @@
+'use server';
+import {member} from '../../lib/member';import {redirect} from 'next/navigation';
+export async function safety(form){const {s}=await member();const target=String(form.get('target')||'');const operation=String(form.get('operation')||'');if(!/^[0-9a-f-]{36}$/i.test(target))redirect('/discover');const {error}=await s.rpc('stage5_safety',{target,operation,explanation:String(form.get('reason')||'').trim()});if(operation==='unblock')redirect('/discover/blocked'+(error?'?error=1':''));if(operation==='block'&&!error)redirect('/discover');redirect('/discover/'+target+(error?'?error=1':'?reported=1'));}

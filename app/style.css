@@ -113,3 +113,11 @@
 .home126 .h1210-faq-photo{align-self:end}
 .home126 .h1210-faq-list{padding-bottom:48px}
 @media(max-width:760px){.home126 .h1210-faq-list{padding-bottom:0}}
+
+/* v1.2.14: closing call to action with left-side photograph. */
+.home126 .h1214-cta{padding:0}
+.home126 .h1214-cta-grid{display:grid;grid-template-columns:minmax(0, 0.8fr) minmax(0, 1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.home126 .h1214-cta-photo{margin:0;align-self:end;max-width:420px;width:100%;justify-self:center}
+.home126 .h1214-cta-photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center;border-radius:20px 20px 0 0}
+.home126 .h1214-cta-copy{padding:65px 0}
+@media(max-width:760px){.home126 .h1214-cta-grid{grid-template-columns:1fr;gap:0}.home126 .h1214-cta-copy{grid-row:1;padding:48px 0 28px}.home126 .h1214-cta-photo{max-width:320px}}

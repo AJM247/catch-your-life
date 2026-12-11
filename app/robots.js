@@ -1,0 +1,1 @@
+import {site} from '../lib/cms';export default function robots(){return {rules:{userAgent:'*',allow:['/$','/blog','/pages','/about','/safety','/community-guidelines','/pricing'],disallow:['/']},...(site()?{sitemap:site()+'/sitemap.xml'}:{})}}

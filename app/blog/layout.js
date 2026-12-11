@@ -1,0 +1,1 @@
+import {cms} from '../../lib/cms';import Analytics from './analytics';export default async function Layout({children}){const s=await cms();const {data}=await s.from('stage11_settings').select('analytics').maybeSingle();return <>{children}{/^G-[A-Z0-9]{4,20}$/.test(data?.analytics||'')&&<Analytics id={data.analytics}/>}</>}

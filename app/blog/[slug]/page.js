@@ -1,0 +1,1 @@
+import {Article} from '../../../lib/cms-public';import {entryMeta} from '../../../lib/cms';export async function generateMetadata({params}){return entryMeta('post',(await params).slug)}export default async function Page({params}){return <Article kind="post" slug={(await params).slug}/>}

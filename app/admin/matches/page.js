@@ -1,0 +1,2 @@
+import Link from 'next/link';import {member} from '../../../lib/member';
+export default async function Page(){const {s}=await member();const {data,error}=await s.rpc('stage6_admin');if(error)return <section className="panel"><h1>Access denied</h1></section>;return <section className="panel profilewide"><Link href="/admin">Administration</Link><h1>Matchmaking statistics</h1><p>Current reaction and match totals.</p><div className="profilefacts">{Object.entries(data).map(([k,v])=><div key={k}><strong>{k.replaceAll('_',' ')}</strong><p>{v}</p></div>)}</div></section>}

@@ -1,0 +1,1 @@
+Header and footer now use server-validated Supabase user, existing role RPC and own membership. Logout uses existing server action. No SQL changes. Test guest, member, admin, premium and logout after deployment. Production build not tested.

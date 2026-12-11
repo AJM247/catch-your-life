@@ -10,3 +10,5 @@
 
 .billinggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.billingcard{border:1px solid #f0c9db;border-radius:18px;padding:24px;background:white}.billingcard label{display:block;margin:12px 0}.billingcard input,.billingcard select{display:block;width:100%}
 .cms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0}.cms-grid img,.cms-hero{max-width:100%;height:auto;border-radius:12px}.cms-grid small{display:block;overflow-wrap:anywhere}.cms-cats,.cms-tools{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.cms-edit{min-height:180px;border:1px solid #ddd;border-radius:8px;padding:14px;background:white;color:#222}.cms-table{overflow:auto}.cms-table table{width:100%;border-collapse:collapse}.cms-table td,.cms-table th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.cms-rich{line-height:1.8;overflow-wrap:anywhere}.cms-rich h2{margin-top:24px}
+
+.authlinks form{margin:0;display:inline-flex}.authlinks{flex-wrap:wrap}.navpremium{font-size:12px;font-weight:700;color:#a71960;background:#fce7f3;border-radius:20px;padding:4px 9px}

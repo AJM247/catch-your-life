@@ -1,1 +1,1 @@
-import {site} from '../lib/cms';export default function robots(){return {rules:{userAgent:'*',allow:['/$','/blog','/pages','/about','/safety','/community-guidelines','/pricing'],disallow:['/']},...(site()?{sitemap:site()+'/sitemap.xml'}:{})}}
+import {site} from '../lib/cms';export default function robots(){return {rules:{userAgent:'*',allow:['/$','/blog','/pages','/about','/how-it-works','/safety','/community-guidelines','/pricing'],disallow:['/']},...(site()?{sitemap:site()+'/sitemap.xml'}:{})}}

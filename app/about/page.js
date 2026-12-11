@@ -1,0 +1,2 @@
+export const metadata={title:'About us'};
+export default function Page(){return <section className="section narrow"><span className="eyebrow">OUR PURPOSE</span><h1>Dating with intention.</h1><p>Catch Your Life is being built for adults around the world who want serious relationships and meaningful connections.</p><h2>Our values</h2><p>Authenticity, mutual respect, consent and privacy guide our approach. We are developing the platform in stages and are not yet a fully operational dating service.</p></section>}

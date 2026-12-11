@@ -1,0 +1,2 @@
+import {member} from '../../../lib/member';
+export default async function Page(){const {s}=await member();const {data,error}=await s.rpc('stage7_admin');if(error)return <section className="panel">Access denied.</section>;return <section className="panel profilewide"><h1>Messaging administration</h1><p>Total messages: {data.messages}</p><h2>Reported messages</h2>{data.reports.map(r=><article key={r.id}><p>{r.reason}</p><blockquote>{r.evidence}</blockquote><small>{r.created_at}</small></article>)}</section>}

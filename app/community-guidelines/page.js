@@ -1,0 +1,1 @@
+export default function Page(){return <section className="section narrow"><h1>Community guidelines</h1><p>Adults only. Respect consent, privacy and boundaries. Do not impersonate others, solicit money, harass members or share intimate images without consent. Report suspected underage accounts and scams. Violations may result in suspension or banning.</p></section>}

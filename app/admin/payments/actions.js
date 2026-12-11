@@ -1,0 +1,2 @@
+'use server';import {supabase} from '../../../lib/supabase';import {redirect} from 'next/navigation';
+export async function manage(f){const s=await supabase(),op=String(f.get('op')),id=String(f.get('id')||'');let r;if(op==='approve')r=await s.rpc('stage9_settle',{order_id:id,provider:'manual:'+id,amount:Number(f.get('cents'))});else r=await s.rpc('stage9_manage',{op,payload:{id,cents:Number(f.get('cents')),code:String(f.get('code')||''),percent:Number(f.get('percent')),active:f.get('active')==='on'}});redirect('/admin/payments'+(r.error?'?error=Operation+failed':''));}

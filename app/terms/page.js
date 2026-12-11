@@ -1,0 +1,1 @@
+export default function Page(){return <section className="panel"><h1>Development preview terms</h1><p>Adults 18 and older only. Provide accurate information, respect consent, and do not harass, impersonate or defraud others. This is a development preview, not a public dating service. Final operator terms must be approved before launch.</p></section>}

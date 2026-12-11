@@ -1,8 +1,5 @@
-# Catch Your Life — Stage 2
-Upgrade an existing Stage 1 deployment by replacing the repository source with this project's contents. Keep existing Vercel environment variables and Supabase project. No SQL migration is needed; supabase/stage-1.sql is retained for fresh installations only. Do not rerun it on the existing database.
-
-Node 20+: npm install, npm run dev, npm run build. Deploy to the existing Vercel project. Keep existing Supabase confirmation template and Site URL settings. For a fresh install only, see README-stage-1.md.
-
-Stage 2 adds responsive landing page, original local SVG artwork and favicon, navigation, discovery preview, about, membership, safety, FAQs and refreshed authentication styling. No fake members or testimonials, no payments, no public profile access. Existing auth actions, database schema, member and admin access checks are unchanged.
-
-After deployment test desktop/mobile navigation, registration, email confirmation, login/logout, dashboard and admin authorization. Build and browser testing are required before release. Not production-ready: implement verified age assurance, moderation, reporting, blocking, account deletion, legal policies and jurisdiction-specific compliance before public launch.
+# Catch Your Life Stage 3
+Back up the existing Supabase database. Run supabase/stage-3.sql once before deploying. Do not rerun stage-1.sql. Existing members must complete onboarding. Keep existing environment variables and add NEXT_PUBLIC_SITE_URL with the exact HTTPS deployment origin (no path).
+In Supabase Authentication URL Configuration set Site URL and allow https://YOUR-DOMAIN/auth/callback and https://YOUR-DOMAIN/auth/callback?recovery=1. Enable email confirmation. Default email templates should use ConfirmationURL for PKCE; test confirmation and recovery on the initiating browser. Existing token-hash confirmation route remains available for old links.
+Google: create a Google Cloud OAuth web client, add the Supabase callback URL shown in Authentication > Providers > Google as authorized redirect URI, then enter client ID and secret in Supabase and enable Google. Configure consent screen and test users as needed. Never put the secret in Vercel public variables.
+Deploy the full source to the existing repository. Test email signup, underage rejection, Google onboarding, password recovery, existing admin access, privacy changes and account deletion with disposable accounts. Country/city are free text; onboarding is a separate form rather than a multi-step wizard. Age is self-reported. Legal pages are preview drafts. No public launch until moderation, verification and legal review are complete. No live build or database execution performed here.

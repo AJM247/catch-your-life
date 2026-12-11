@@ -1,0 +1,2 @@
+import {supabase} from '../../../lib/supabase';import {NextResponse} from 'next/server';
+export async function GET(request){const u=new URL(request.url);const code=u.searchParams.get('code');if(code){const s=await supabase();const {error}=await s.auth.exchangeCodeForSession(code);if(!error)return NextResponse.redirect(new URL(u.searchParams.get('recovery')==='1'?'/reset-password':'/dashboard',process.env.NEXT_PUBLIC_SITE_URL))}return NextResponse.redirect(new URL('/login?error=Authentication+failed',process.env.NEXT_PUBLIC_SITE_URL))}

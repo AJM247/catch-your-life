@@ -1,0 +1,1 @@
+import {forgot} from '../actions';export default async function Page({searchParams}){const q=await searchParams;return <section className="panel"><h1>Recover your account</h1>{q.notice&&<p>{q.notice}</p>}<form action={forgot}><label>Email<input type="email" name="email" required/></label><button>Send recovery email</button></form></section>}

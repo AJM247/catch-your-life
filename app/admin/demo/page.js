@@ -1,2 +1,11 @@
-import {supabase} from '../../../lib/supabase';import {manage} from './actions';
-export default async function Page({searchParams}){const s=await supabase();const {data,error}=await s.rpc('stage129_read',{admin_mode:true});if(error||!data)return <p>Access denied or demo system unavailable.</p>;const q=await searchParams;return <section className="panel"><h1>Demo profiles & engagement</h1><p>{q.result}</p><p>Fictional profiles are separate from genuine accounts and never send real messages.</p><form action={manage}><input type="hidden" name="op" value="settings"/><label><input type="checkbox" name="enabled" defaultChecked={data.settings.enabled}/> Enable demo lounge</label><label><input type="checkbox" name="replies" defaultChecked={data.settings.replies}/> Enable scripted replies</label><label>Welcome message<textarea name="welcome" maxLength={500} defaultValue={data.settings.welcome}/></label><label>Reply template<textarea name="reply" maxLength={500} defaultValue={data.settings.reply}/></label><button>Save settings</button></form><h2>Profiles ({data.profiles.length})</h2><form action={manage}><label>Bulk action<select name="op"><option value="enable">Enable selected</option><option value="disable">Disable selected</option><option value="delete">Permanently delete selected</option></select></label><button>Apply to selected</button><div style={{maxHeight:600,overflow:'auto'}}>{data.profiles.map(p=><label key={p.id}><input type="checkbox" name="ids" value={p.id}/> {p.name} · {p.gender} · {p.age} · {p.enabled?'Enabled':'Disabled'}</label>)}</div></form></section>}
+import {supabase} from '../../../lib/supabase';
+import Link from 'next/link';
+import Manager from './manager';
+export default async function Page({searchParams}){
+ const s=await supabase(); const q=await searchParams;
+ const {data:role}=await s.rpc('stage8_role');
+ if(role!=='super')return <section className="panel"><h1>Access denied</h1><p>Super Admin access is required.</p></section>;
+ const {data,error}=await s.rpc('stage129_read',{admin_mode:true});
+ if(error||!data?.settings||!Array.isArray(data.profiles))return <section className="panel"><h1>Demo profiles unavailable</h1><p>{error?.code==='PGRST202'||error?.code==='42P01'?'Check that the Stage 12.9 SQL migration has been applied to this database.':'Check your administrator permissions and database configuration.'}</p><Link href="/admin/demo">Retry</Link></section>;
+ return <Manager key={JSON.stringify(data)+String(q.result)} data={data} result={q.result}/>;
+}

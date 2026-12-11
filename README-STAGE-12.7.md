@@ -1,0 +1,2 @@
+# Version 1.0.7
+Redesigned inbox and archive, search and unread filter, refresh, loading/error/empty states, responsive layout and conversation styling. Existing authenticated adult and mutual-match checks remain unchanged. No SQL or environment changes. Test with two eligible mutually matched accounts; test guest and incomplete-profile redirects, archive, unread, sending and premium attachments. Live page was not accessible for inspection; production build not run.
